@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Papelería La Oficina — Inicio</title>
+
+  <!-- Fuente simple -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --accent: #2b6f9e;
+      --muted: #666;
+      --bg-overlay: rgba(0,0,0,0.35);
+      --card-bg: rgba(255,255,255,0.95);
+      --radius: 12px;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background: #f5f7f9;
+      color:#111;
+      line-height:1.5;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Hero con imagen de fondo */
+    .hero{
+      min-height: 52vh;
+      background-image: url('bg.jpg');
+      background-size: cover;
+      background-position: center;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      color:white;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: var(--bg-overlay);
+    }
+    .hero .container{
+      position:relative;
+      z-index:2;
+      max-width:1100px;
+      padding:40px;
+      width:100%;
+      display:flex;
+      gap:24px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .brand{
+      display:flex;
+      gap:16px;
+      align-items:center;
+    }
+    .brand img{height:64px; width:64px; object-fit:contain; border-radius:10px; background:white; padding:6px}
+    .brand h1{margin:0; font-size:26px; font-weight:600}
+    .hero .cta{
+      text-align:right;
+    }
+    .hero .cta p{margin:0 0 8px 0; opacity:0.95}
+    .btn{
+      display:inline-block;
+      background:var(--accent);
+      color:white;
+      padding:10px 16px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:600;
+    }
+
+    /* Navegación */
+    header{
+      position:sticky;
+      top:0;
+      z-index:5;
+      background:rgba(255,255,255,0.9);
+      backdrop-filter: blur(4px);
+      border-bottom:1px solid rgba(0,0,0,0.04);
+    }
+    nav{
+      max-width:1100px;
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:10px 16px;
+    }
+    .nav-links{display:flex; gap:12px; align-items:center}
+    .nav-links a{
+      color:#222;
+      text-decoration:none;
+      padding:8px 10px;
+      border-radius:8px;
+      font-weight:500;
+    }
+    .nav-links a:hover{background:rgba(0,0,0,0.04)}
+
+    /* Contenido */
+    .container{
+      max-width:1100px;
+      margin:30px auto;
+      padding:0 16px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:24px;
+    }
+    .card{
+      background:var(--card-bg);
+      padding:18px;
+      border-radius:var(--radius);
+      box-shadow:0 6px 18px rgba(10,20,30,0.06);
+    }
+    .section-title{display:flex; align-items:center; gap:12px; margin-bottom:12px}
+    .section-title h2{margin:0; font-size:18px}
+
+    /* Servicios / secciones */
+    .services{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap:14px;
+    }
+    .service{
+      border-radius:10px;
+      overflow:hidden;
+      background:linear-gradient(0deg, rgba(0,0,0,0.02), rgba(0,0,0,0));
+      display:flex;
+      flex-direction:column;
+    }
+    .service img{width:100%; height:140px; object-fit:cover}
+    .service .body{padding:12px}
+    .service h3{margin:0 0 6px 0; font-size:16px}
+
+    /* Contacto */
+    form input, form textarea{
+      width:100%;
+      padding:10px;
+      margin-bottom:10px;
+      border-radius:8px;
+      border:1px solid #ddd;
+      font-size:14px;
+    }
+    form button{background:var(--accent); color:white; padding:10px 14px; border:0; border-radius:8px; cursor:pointer; font-weight:600}
+
+    footer{
+      margin-top:36px;
+      padding:24px 0;
+      text-align:center;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    /* Responsive */
+    @media (max-width:900px){
+      .grid{grid-template-columns:1fr}
+      .hero .container{flex-direction:column; text-align:center; gap:12px}
+      .hero .cta{text-align:center}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / nav -->
+  <header>
+    <nav>
+      <div style="display:flex;align-items:center;gap:12px">
+        <img src="logo.png" alt="Logo Papelería La Oficina" style="height:44px;width:44px;object-fit:contain;border-radius:8px;background:white;padding:6px">
+        <div>
+          <div style="font-weight:600">Papelería La Oficina</div>
+          <div style="font-size:12px;color:var(--muted)">Todo para la escuela y la oficina</div>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#quienes">Quiénes somos</a>
+        <a href="#servicios">Nuestros servicios</a>
+        <a href="#contacto">Contáctanos</a>
+          <a href="#productos" 
+   style="display:inline-block;padding:10px 20px;background:#007bff;color:white;
+          text-decoration:none;border-radius:6px;margin:10px 0; font-weight:bold;">
+  Ver productos
+</a>
+
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="inicio" aria-label="Imagen de inicio papelería">
+    <div class="container">
+      <div class="brand">
+        <img src="logo.png" alt="Logo papelería">
+        <div>
+          <h1>Papelería La Oficina</h1>
+          <p style="margin:6px 0 0 0; opacity:0.95">Material escolar, artículos de oficina y diseño personalizado.</p>
+        </div>
+      </div>
+
+      <div class="cta">
+        <p>Envíos locales • Atención personalizada</p>
+        <a class="btn" href="#contacto">Contáctanos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main content -->
+  <main class="container">
+    <div class="grid">
+
+      <!-- Columna principal -->
+      <div>
+        <!-- Inicio / presentación -->
+        <div class="card" style="margin-bottom:18px">
+          <div style="display:flex; gap:16px; align-items:center;">
+            <img src="inicio.jpg" alt="Productos de papelería" style="width:140px; height:100px; object-fit:cover; border-radius:8px;">
+            <div>
+              <h2 style="margin:0 0 6px 0">Bienvenidos a Papelería La Oficina</h2>
+              <p style="margin:0; color:var(--muted)">Surtimos útiles escolares, material de oficina, cartulinas, impresiones y servicio de encuadernado. Calidad y precios accesibles.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiénes somos -->
+        <section id="quienes" class="card" style="margin-bottom:18px">
+          <div class="section-title">
+            <h2>Quiénes somos</h2>
+          </div>
+          <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
+            <img src="quienes.jpg" alt="Nuestro equipo" style="width:220px; height:140px; object-fit:cover; border-radius:8px;">
+            <div>
+              <p>Somos una papelería local con más de 10 años atendiendo a estudiantes, docentes y empresas. Ofrecemos asesoría para proyectos escolares, impresión rápida y artículos personalizados.</p>
+              <ul style="margin:8px 0 0 18px; color:var(--muted)">
+                <li>Atención presencial y por teléfono</li>
+                <li>Impresiones, fotocopia y encuadernado</li>
+                <li>Artículos escolares y material de oficina</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Servicios -->
+        <section id="servicios" class="card" style="margin-bottom:18px">
+          <div class="section-title">
+            <h2>Nuestros servicios</h2>
+          </div>
+
+          <div class="services">
+            <article class="service">
+              <img src="servicios1.jpg" alt="Impresiones y encuadernado">
+              <div class="body">
+                <h3>Impresiones y encuadernado</h3>
+                <p style="margin:0;color:var(--muted)">Impresión en color y B/N, encuadernados en espiral o tapa dura, formatos A4, A3.</p>
+              </div>
+            </article>
+
+            <article class="service">
+              <img src="servicios2.jpg" alt="Suministros escolares">
+              <div class="body">
+                <h3>Suministros escolares</h3>
+                <p style="margin:0;color:var(--muted)">Cuadernos, lápices, marcadores, cartulinas y mochilas.</p>
+              </div>
+            </article>
+
+            <article class="service">
+              <img src="servicios3.jpg" alt="Artículos de oficina">
+              <div class="body">
+                <h3>Artículos de oficina</h3>
+                <p style="margin:0;color:var(--muted)">Papel para impresora, carpetas, engrapadoras, material de escritorio.</p>
+              </div>
+            </article>
+
+            <article class="service">
+              <img src="servicios4.jpg" alt="Diseño y personalización">
+              <div class="body">
+                <h3>Diseño y personalización</h3>
+                <p style="margin:0;color:var(--muted)">Diseño de logos, tarjetas, invitaciones y rotulación simple.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Galería / más imágenes (opcional) -->
+        <div class="card" style="margin-bottom:18px">
+          <div class="section-title"><h2>Galería</h2></div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <img src="inicio.jpg" alt="producto1" style="width:180px;height:120px;object-fit:cover;border-radius:8px">
+            <img src="quienes.jpg" alt="producto2" style="width:180px;height:120px;object-fit:cover;border-radius:8px">
+            <img src="servicio1.jpg" alt="producto3" style="width:180px;height:120px;object-fit:cover;border-radius:8px">
+            <img src="servicios2.jpg" alt="producto4" style="width:180px;height:120px;object-fit:cover;border-radius:8px">
+            <img src="servicios3.jpg" alt="producto5" style="width:180px;height:120px;object-fit:cover;border-radius:8px">
+            <img src="servicios4.jpg" alt="producto6" style="width:180px;height:120px;object-fit:cover;border-radius:8px">
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra lateral / contacto -->
+      <aside>
+        <div class="card">
+          <div class="section-title"><h2>Contáctanos</h2></div>
+
+          <img src="contacto.jpg" alt="Contacto papelería" style="width:100%; height:140px; object-fit:cover; border-radius:8px; margin-bottom:10px">
+
+          <p style="margin:0 0 8px 0;"><strong>Dirección:</strong> Calle Falsa 123, Col. Centro</p>
+          <p style="margin:0 0 8px 0;"><strong>Tel / WhatsApp:</strong> 55-1234-5678</p>
+          <p style="margin:0 0 12px 0;"><strong>Horario:</strong> Lun-Vie 9:00-18:00 • Sab 9:00-14:00</p>
+
+          <form id="contacto" action="#" method="post" aria-label="Formulario de contacto">
+            <input type="text" name="nombre" placeholder="Tu nombre" required>
+            <input type="email" name="email" placeholder="Correo electrónico" required>
+            <textarea name="mensaje" placeholder="Mensaje" rows="4" required></textarea>
+            <button type="submit">Enviar mensaje</button>
+          </form>
+
+          <p style="margin-top:12px;color:var(--muted);font-size:13px">También puedes escribirnos por WhatsApp o visitarnos.</p>
+           <p>Para comprar o pedir cotización, contáctanos:</p>
+  <a href="https://wa.me/5215512345678" 
+     style="color:#007bff;font-weight:bold;text-decoration:none;" target="_blank">
+     👉 Enviar mensaje por WhatsApp
+  </a>
+        </div>
+      </aside>
+    
+    </div>
+
+    <footer>
+      <div>© <span id="year"></span> Papelería La Oficina — Todos los derechos reservados</div>
+    </footer>
+  </main>
+
+  <script>
+    // Mostrar año automático
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Evitar envío real (es solo demostración para la tarea)
+    document.querySelector('form').addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Mensaje enviado (demo). Para que funcione de verdad necesitas conectar un servidor o correo.');
+      this.reset();
+    });
+  </script>
+<!-- SECCIÓN DE PRODUCTOS -->
+<section id="productos" style="margin:20px;padding:20px;border:1px solid #ccc;border-radius:10px;background:white;">
+  <h2 style="font-size:26px;margin-bottom:10px;">Productos disponibles</h2>
+
+  <!-- PRODUCTO 1 -->
+  <div style="margin-bottom:25px; display:flex; gap:15px; align-items:center;">
+    <img src="img/cuaderno.jpg" alt="Cuaderno profesional" 
+         style="width:160px; height:160px; object-fit:cover; border-radius:10px; border:1px solid #999;">
+    <div>
+      <h3 style="font-size:20px;">Cuaderno Profesional</h3>
+      <p><strong>Descripción:</strong> Cuaderno de raya de alta calidad, pasta dura.</p>
+      <p><strong>Colores:</strong> Azul, rojo, negro.</p>
+      <p><strong>Precio:</strong> $45 MXN</p>
+    </div>
+  </div>
+
+  <!-- PRODUCTO 2 -->
+  <div style="margin-bottom:25px; display:flex; gap:15px; align-items:center;">
+    <img src="img/marcadores.jpg" alt="Marcadores permanentes" 
+         style="width:160px; height:160px; object-fit:cover; border-radius:10px; border:1px solid #999;">
+    <div>
+      <h3 style="font-size:20px;">Marcadores Permanentes</h3>
+      <p><strong>Descripción:</strong> Marcadores de tinta indeleble.</p>
+      <p><strong>Colores:</strong> Negro, azul, rojo, verde.</p>
+      <p><strong>Precio:</strong> $18 MXN c/u</p>
+    </div>
+  </div>
+
+  <!-- PRODUCTO 3 -->
+  <div style="margin-bottom:25px; display:flex; gap:15px; align-items:center;">
+    <img src="img/papel.jpg" alt="Papel bond" 
+         style="width:160px; height:160px; object-fit:cover; border-radius:10px; border:1px solid #999;">
+    <div>
+      <h3 style="font-size:20px;">Papel Bond (500 hojas)</h3>
+      <p><strong>Descripción:</strong> Papel tamaño carta para impresión.</p>
+      <p><strong>Gramaje:</strong> 75 g/m²</p>
+      <p><strong>Precio:</strong> $95 MXN</p>
+    </div>
+  </div>
+
+</section>
+
+
+</body>
+</html>
